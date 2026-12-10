@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-primary: #00f2ff;
+  --color-secondary: #7000ff;
+  --color-accent: #ff00c8;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-[#fafafa] antialiased selection:bg-primary/30;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .brand-shadow {
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-mono-label {
+    @apply text-[11px] font-mono font-bold uppercase tracking-[0.15em] text-[#888];
+  }
+
+  .button-primary {
+    @apply bg-white text-black px-6 py-2.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-widest hover:scale-105 transition-all active:scale-95;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  }
+
+  .button-secondary {
+    @apply bg-white/5 border border-white/10 text-white px-6 py-2.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-widest hover:bg-white/10 transition-all active:scale-95;
+  }
+
+  .v-card {
+    @apply bg-[#050505] border border-white/10 rounded-xl p-6 transition-all duration-300;
+  }
+
+  .v-card-hover {
+    @apply hover:border-white/20 hover:bg-[#0a0a0a];
+    transition: all 300ms;
+  }
+
+  .v-card-hover:hover {
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+  }
+
+  .v-input {
+    @apply bg-[#050505] border border-white/10 rounded-lg px-4 py-3 text-sm focus:border-white/20 outline-none transition-all placeholder:text-[#555] font-sans;
+  }
+
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent;
+  }
+}
+
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
